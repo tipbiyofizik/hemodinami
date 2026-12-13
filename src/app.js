@@ -45,6 +45,14 @@ class HemodynIQApp {
     // Load persistent quiz progress
     this.quizAnswers = this.loadQuizAnswers();
 
+    // Shared lab PC lifecycle:
+    // If previous student already submitted their report, auto-reset cleanly for the next student.
+    if (this.tracker.isSubmitted()) {
+      this.tracker.resetSession();
+      this.quizAnswers = {};
+      this.saveQuizAnswers();
+    }
+
     this.audioEngine = new StethoscopeAudioEngine();
 
     this.initDOM();
@@ -56,9 +64,13 @@ class HemodynIQApp {
     this.startPracticalTimeTracker();
     this.probeServerReportStatus();
 
-    // Prompt student identity on initial lab entry if not yet provided
-    if (!this.tracker.hasStudentIdentity() && !this.tracker.state.instructorMode) {
-      this.openStudentModal(false);
+    // Every launch requires student identification:
+    // - If an unfinished (unsubmitted) session exists, let student resume OR reset for a new student.
+    // - Otherwise, prompt fresh student sign-in before starting.
+    if (this.tracker.hasStudentIdentity()) {
+      this.openStudentModal('resumeOrReset');
+    } else {
+      this.openStudentModal('fresh');
     }
   }
 
@@ -162,6 +174,11 @@ class HemodynIQApp {
     this.studentModalBadgeEl = document.getElementById('studentModalBadge');
     this.studentModalTitleEl = document.getElementById('studentModalTitle');
     this.studentModalDescEl = document.getElementById('studentModalDesc');
+    this.resumeSessionBoxEl = document.getElementById('resumeSessionBox');
+    this.resumeSessionTitleEl = document.getElementById('resumeSessionTitle');
+    this.resumeSessionMetaEl = document.getElementById('resumeSessionMeta');
+    this.resumeSessionBtn = document.getElementById('resumeSessionBtn');
+    this.startNewStudentBtn = document.getElementById('startNewStudentBtn');
     this.studentOnboardingFormEl = document.getElementById('studentOnboardingForm');
     this.lblStudentNameEl = document.getElementById('lblStudentName');
     this.lblStudentIdEl = document.getElementById('lblStudentId');
@@ -172,7 +189,6 @@ class HemodynIQApp {
     this.inputStudentGroupEl = document.getElementById('inputStudentGroup');
     this.inputStudentEmailEl = document.getElementById('inputStudentEmail');
     this.closeStudentModalBtn = document.getElementById('closeStudentModalBtn');
-    this.skipStudentModalBtn = document.getElementById('skipStudentModalBtn');
     this.saveStudentBtn = document.getElementById('saveStudentBtn');
 
     this.reportModalEl = document.getElementById('reportModal');
@@ -189,7 +205,6 @@ class HemodynIQApp {
     this.reportReflectionLabelEl = document.getElementById('reportReflectionLabel');
     this.reflectionTextareaEl = document.getElementById('reflectionTextarea');
     this.reportSendHeadingEl = document.getElementById('reportSendHeading');
-    this.deliveryChannelBadgeEl = document.getElementById('deliveryChannelBadge');
     this.lblInstructorEmailEl = document.getElementById('lblInstructorEmail');
     this.inputInstructorEmailEl = document.getElementById('inputInstructorEmail');
     this.sendReportEmailBtn = document.getElementById('sendReportEmailBtn');
@@ -295,21 +310,27 @@ class HemodynIQApp {
 
     // Student Identity & Practical Report Modals
     this.studentProfileBtn.addEventListener('click', () => {
-      this.openStudentModal(false);
+      this.openStudentModal(this.tracker.hasStudentIdentity() ? 'edit' : 'fresh');
     });
     this.openReportBtn.addEventListener('click', () => {
       this.openReportModal();
     });
     this.closeStudentModalBtn.addEventListener('click', () => {
-      this.closeStudentModal();
+      if (this.canDismissStudentModal()) this.closeStudentModal();
     });
-    this.skipStudentModalBtn.addEventListener('click', () => {
-      this.tracker.enableInstructorPreviewMode();
+    this.resumeSessionBtn.addEventListener('click', () => {
+      this.studentModalMode = 'edit';
       this.closeStudentModal();
       this.refreshProgressIndicators();
     });
+    this.startNewStudentBtn.addEventListener('click', () => {
+      this.resetAllStudentProgress();
+      this.openStudentModal('fresh');
+    });
     this.studentModalEl.addEventListener('click', (e) => {
-      if (e.target === this.studentModalEl) this.closeStudentModal();
+      if (e.target === this.studentModalEl && this.canDismissStudentModal()) {
+        this.closeStudentModal();
+      }
     });
     this.studentOnboardingFormEl.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -319,7 +340,10 @@ class HemodynIQApp {
         group: this.inputStudentGroupEl.value,
         email: this.inputStudentEmailEl.value
       });
+      this.tracker.recordModuleVisit(this.activeModuleId);
+      this.studentModalMode = 'edit';
       this.closeStudentModal();
+      this.renderSidebarNav();
       this.refreshProgressIndicators();
       if (this.reopenReportAfterStudentSave) {
         this.reopenReportAfterStudentSave = false;
@@ -335,7 +359,7 @@ class HemodynIQApp {
     });
     this.editStudentFromReportBtn.addEventListener('click', () => {
       this.closeReportModal();
-      this.openStudentModal(true);
+      this.openStudentModal('edit', true);
     });
     this.reflectionTextareaEl.addEventListener('input', (e) => {
       this.tracker.setReflectionNote(e.target.value);
@@ -368,7 +392,7 @@ class HemodynIQApp {
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA') {
         if (e.key === 'Escape') {
-          this.closeStudentModal();
+          if (this.canDismissStudentModal()) this.closeStudentModal();
           this.closeReportModal();
         }
         return;
@@ -376,7 +400,7 @@ class HemodynIQApp {
 
       if (e.key === 'Escape') {
         this.formulaDrawerEl.classList.add('hidden');
-        this.closeStudentModal();
+        if (this.canDismissStudentModal()) this.closeStudentModal();
         this.closeReportModal();
         return;
       }
@@ -504,11 +528,13 @@ class HemodynIQApp {
     this.studentModalBadgeEl.textContent = t.studentModalBadge;
     this.studentModalTitleEl.textContent = t.studentModalTitle;
     this.studentModalDescEl.textContent = t.studentModalDesc;
+    this.resumeSessionTitleEl.textContent = t.resumeSessionTitle;
+    this.resumeSessionBtn.textContent = t.resumeSessionBtn;
+    this.startNewStudentBtn.textContent = t.startNewStudentBtn;
     this.lblStudentNameEl.textContent = t.lblStudentName;
     this.lblStudentIdEl.textContent = t.lblStudentId;
     this.lblStudentGroupEl.textContent = t.lblStudentGroup;
     this.lblStudentEmailEl.textContent = t.lblStudentEmail;
-    this.skipStudentModalBtn.textContent = t.skipStudentBtn;
     this.saveStudentBtn.textContent = this.tracker.hasStudentIdentity() ? t.updateStudentBtn : t.saveStudentBtn;
 
     this.reportCourseBadgeEl.textContent = this.isTr
@@ -1193,9 +1219,6 @@ class HemodynIQApp {
         serverAvailable: Boolean(data.serverAvailable),
         localArchiveEnabled: Boolean(data.localArchiveEnabled)
       };
-      if (!this.reportModalEl.classList.contains('hidden')) {
-        this.updateDeliveryChannelBadge();
-      }
     } catch (_) {
       this.serverReportStatus = { serverAvailable: false, localArchiveEnabled: false };
     }
@@ -1215,25 +1238,50 @@ class HemodynIQApp {
     if (this.tracker.hasStudentIdentity()) {
       const firstName = this.tracker.state.student.fullName.split(/\s+/)[0];
       this.studentPillTextEl.textContent = `👤 ${firstName} (${this.tracker.state.student.studentId})`;
-    } else if (this.tracker.state.instructorMode) {
-      this.studentPillTextEl.textContent = this.ui.instructorPreviewPill;
     } else {
       this.studentPillTextEl.textContent = this.ui.studentLoginBtn;
     }
   }
 
-  openStudentModal(reopenReportAfter = false) {
+  canDismissStudentModal() {
+    return this.studentModalMode === 'edit' && this.tracker.hasStudentIdentity();
+  }
+
+  openStudentModal(mode = 'fresh', reopenReportAfter = false) {
+    this.studentModalMode = mode;
     this.reopenReportAfterStudentSave = reopenReportAfter;
     const st = this.tracker.state.student;
-    this.inputStudentNameEl.value = st.fullName || '';
-    this.inputStudentIdEl.value = st.studentId || '';
-    this.inputStudentGroupEl.value = st.group || '';
-    this.inputStudentEmailEl.value = st.email || '';
-    this.saveStudentBtn.textContent = this.tracker.hasStudentIdentity()
-      ? this.ui.updateStudentBtn
-      : this.ui.saveStudentBtn;
+
+    const isResumePrompt = mode === 'resumeOrReset' && this.tracker.hasStudentIdentity();
+    const isEdit = mode === 'edit' && this.tracker.hasStudentIdentity();
+
+    this.closeStudentModalBtn.classList.toggle('hidden', !isEdit);
+    this.resumeSessionBoxEl.classList.toggle('hidden', !isResumePrompt);
+    this.studentModalDescEl.classList.toggle('hidden', isResumePrompt);
+    this.studentOnboardingFormEl.classList.toggle('hidden', isResumePrompt);
+
+    if (isResumePrompt) {
+      const summary = this.tracker.computeSummary(
+        this.getModulesList(),
+        this.getQuizzesMap(),
+        this.practicalConfig.completionCriteria
+      );
+      this.resumeSessionMetaEl.textContent = this.ui.resumeSessionMeta(
+        st.fullName,
+        st.studentId,
+        summary.overallProgressPct,
+        formatDuration(summary.totalActiveSeconds, this.lang)
+      );
+    } else {
+      this.inputStudentNameEl.value = isEdit ? (st.fullName || '') : '';
+      this.inputStudentIdEl.value = isEdit ? (st.studentId || '') : '';
+      this.inputStudentGroupEl.value = isEdit ? (st.group || '') : '';
+      this.inputStudentEmailEl.value = isEdit ? (st.email || '') : '';
+      this.saveStudentBtn.textContent = isEdit ? this.ui.updateStudentBtn : this.ui.saveStudentBtn;
+      setTimeout(() => this.inputStudentNameEl.focus(), 40);
+    }
+
     this.studentModalEl.classList.remove('hidden');
-    setTimeout(() => this.inputStudentNameEl.focus(), 40);
   }
 
   closeStudentModal() {
@@ -1257,37 +1305,6 @@ class HemodynIQApp {
       this.practicalConfig.instructorEmail ||
       ''
     );
-  }
-
-  updateDeliveryChannelBadge() {
-    const t = this.ui;
-    const cfg = this.practicalConfig;
-    const badge = this.deliveryChannelBadgeEl;
-    badge.classList.remove('warn');
-
-    const useGas =
-      (cfg.deliveryMode === 'auto' || cfg.deliveryMode === 'google_apps_script') &&
-      Boolean(cfg.googleAppsScriptUrl);
-    const usePowerAutomate =
-      (cfg.deliveryMode === 'auto' || cfg.deliveryMode === 'power_automate') &&
-      Boolean(cfg.powerAutomateWebhookUrl);
-    const useFormspree =
-      (cfg.deliveryMode === 'auto' || cfg.deliveryMode === 'formspree') &&
-      Boolean(cfg.formspreeEndpoint);
-
-    if (useGas) {
-      badge.textContent = t.channelGoogleAppsScriptReady;
-    } else if (usePowerAutomate) {
-      badge.textContent = t.channelPowerAutomateReady;
-    } else if (useFormspree) {
-      badge.textContent = t.channelFormspreeReady;
-    } else if (this.serverReportStatus.serverAvailable) {
-      badge.textContent = t.channelLocalArchive;
-      badge.classList.add('warn');
-    } else {
-      badge.textContent = t.channelFallbackOnly;
-      badge.classList.add('warn');
-    }
   }
 
   escapeHtml(str) {
@@ -1425,8 +1442,6 @@ class HemodynIQApp {
     if (!this.inputInstructorEmailEl.value && resolvedEmail) {
       this.inputInstructorEmailEl.value = resolvedEmail;
     }
-
-    this.updateDeliveryChannelBadge();
   }
 
   showSubmitStatus(type, message) {
@@ -1440,7 +1455,7 @@ class HemodynIQApp {
     if (!this.tracker.hasStudentIdentity()) {
       this.showSubmitStatus('warn', t.needStudentIdentity);
       this.closeReportModal();
-      this.openStudentModal(true);
+      this.openStudentModal('fresh', true);
       return;
     }
 
@@ -1705,7 +1720,7 @@ class HemodynIQApp {
     window.location.href = href;
   }
 
-  startFreshStudentSession() {
+  resetAllStudentProgress() {
     this.tracker.resetSession();
     this.quizAnswers = {};
     this.saveQuizAnswers();
@@ -1713,9 +1728,17 @@ class HemodynIQApp {
       this.moduleParams[mod.id] = { ...mod.baselineParams };
       this.quizIndexByModule[mod.id] = 0;
     });
-    this.closeReportModal();
+    this.activeTab = 'sim';
+    this.switchTab('sim');
     this.selectModule(MODULES_CONFIG[0].id, true);
-    this.openStudentModal(false);
+    this.renderSidebarNav();
+    this.refreshProgressIndicators();
+  }
+
+  startFreshStudentSession() {
+    this.closeReportModal();
+    this.resetAllStudentProgress();
+    this.openStudentModal('fresh');
   }
 
   startAnimationLoop() {

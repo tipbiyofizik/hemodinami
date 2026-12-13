@@ -166,7 +166,6 @@ export class PracticalProgressTracker {
       sessionId: `LAB-${nowIso.slice(0, 10).replace(/-/g, '')}-${rand}`,
       startedAt: nowIso,
       lastActivityAt: nowIso,
-      instructorMode: false,
       student: {
         fullName: '',
         studentId: '',
@@ -223,6 +222,10 @@ export class PracticalProgressTracker {
     return Boolean(this.state.student.fullName.trim() && this.state.student.studentId.trim());
   }
 
+  isSubmitted() {
+    return Array.isArray(this.state.submissions) && this.state.submissions.length > 0;
+  }
+
   setStudentInfo({ fullName, studentId, group = '', email = '' }) {
     this.state.student = {
       fullName: String(fullName || '').trim(),
@@ -230,13 +233,6 @@ export class PracticalProgressTracker {
       group: String(group || '').trim(),
       email: String(email || '').trim()
     };
-    this.state.instructorMode = false;
-    this.touch();
-    this.save();
-  }
-
-  enableInstructorPreviewMode() {
-    this.state.instructorMode = true;
     this.touch();
     this.save();
   }

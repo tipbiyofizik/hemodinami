@@ -189,6 +189,17 @@
           </div>
           <button type="button" id="closeStudentModalBtn" class="mini-toggle-btn">✕</button>
         </div>
+
+        <!-- Unfinished Session Resume Prompt (Shown on page reload if previous student hasn't submitted yet) -->
+        <div id="resumeSessionBox" class="resume-session-card hidden">
+          <div class="resume-session-title" id="resumeSessionTitle">Tamamlanmamış Oturum Bulundu</div>
+          <p class="resume-session-meta" id="resumeSessionMeta"></p>
+          <div class="resume-session-actions">
+            <button type="button" id="resumeSessionBtn" class="primary-btn">▶ Kaldığım Yerden Devam Et</button>
+            <button type="button" id="startNewStudentBtn" class="mini-toggle-btn danger-btn">🔄 Farklı Öğrenci / Sıfırla</button>
+          </div>
+        </div>
+
         <p class="modal-desc" id="studentModalDesc">
           Simülasyon boyunca gezdiğiniz modüller, denediğiniz senaryolar, aktif çalışma süreniz ve vaka soruları performansınız otomatik olarak kaydedilip pratik sonunda eğitmeninize raporlanacaktır.
         </p>
@@ -211,8 +222,7 @@
             <label for="inputStudentEmail" id="lblStudentEmail">Öğrenci E-posta (İsteğe Bağlı)</label>
             <input type="email" id="inputStudentEmail" placeholder="ornek@ogrenci.uni.edu.tr" autocomplete="email" />
           </div>
-          <div class="modal-footer-actions">
-            <button type="button" id="skipStudentModalBtn" class="mini-toggle-btn">Eğitmen / Önizleme Modu</button>
+          <div class="modal-footer-actions modal-footer-end">
             <button type="submit" id="saveStudentBtn" class="primary-btn">Pratiğe Başla →</button>
           </div>
         </form>
@@ -273,7 +283,6 @@
           <div class="report-send-card">
             <div class="report-send-header">
               <h4 id="reportSendHeading">✉️ Raporu Doğrudan Eğitmene Gönder</h4>
-              <span class="delivery-channel-pill" id="deliveryChannelBadge">Hazır</span>
             </div>
 
             <div class="report-send-row">

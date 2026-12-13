@@ -146,4 +146,33 @@ test('Report payload generates valid Plain Text and Printable HTML in both TR & 
   assert.equal(formatDuration(125, 'en'), '2m 5s');
 });
 
+test('Shared-PC session lifecycle: unfinished session persists while submitted session flags auto-reset', () => {
+  const mem = createMemoryStorage();
+  const ids = MODULES_CONFIG.map((m) => m.id);
+  const t1 = new PracticalProgressTracker(ids, mem);
+  t1.setStudentInfo({ fullName: 'Ayşe Kaya', studentId: '2024555', group: 'Grup C' });
+  t1.recordModuleVisit('poiseuille');
+  t1.recordActiveTick('poiseuille', 30);
+
+  // Reload mid-lab before submitting -> unfinished session preserved for resume-or-reset prompt
+  const t2 = new PracticalProgressTracker(ids, mem);
+  assert.equal(t2.hasStudentIdentity(), true);
+  assert.equal(t2.isSubmitted(), false);
+  assert.equal(t2.state.modules.poiseuille.activeSeconds, 30);
+
+  // Student submits report -> next reload sees isSubmitted() === true and resets cleanly
+  t2.recordSubmission({
+    method: 'google_apps_script',
+    recipient: 'tipbiyofizik@akdeniz.edu.tr',
+    verificationCode: 'HIQ-1111-2222-3333',
+    emailSent: true
+  });
+  const t3 = new PracticalProgressTracker(ids, mem);
+  assert.equal(t3.isSubmitted(), true);
+  t3.resetSession();
+  assert.equal(t3.hasStudentIdentity(), false);
+  assert.equal(t3.isSubmitted(), false);
+  assert.equal(t3.state.modules.poiseuille.activeSeconds, 0);
+});
+
 console.log(`\nALL ${passed} PRACTICAL PROGRESS TEST SUITES PASSED CLEANLY!`);
