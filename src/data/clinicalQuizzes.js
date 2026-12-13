@@ -22,12 +22,12 @@ export const CLINICAL_QUIZZES = {
       id: 'pois_q2',
       stem: 'A 58-year-old man is diagnosed with a JAK2 V617F mutation (Polycythemia Vera) after presenting with headache, blurry vision, and erythromelalgia. Laboratory studies show a hematocrit of 66%. How does this isolated hematologic abnormality directly alter systemic hemodynamics according to Poiseuille’s Law?',
       options: [
-        'Decreases blood viscosity (η) and increases venous return',
         'Increases blood viscosity (η), increasing Total Peripheral Resistance (TPR) and decreasing tissue blood flow',
+        'Decreases blood viscosity (η) and increases venous return',
         'Decreases vessel length (L) and lowers resistance',
         'Converts parabolic laminar velocity profiles into hyperdynamic turbulent jets'
       ],
-      correctIndex: 1,
+      correctIndex: 0,
       explanation: 'Hematocrit is the primary determinant of whole-blood viscosity (η). In Polycythemia Vera (Hct 66%), blood viscosity more than doubles compared to normal (Hct 45%), which directly increases vascular resistance (R ∝ η) and decreases blood flow (Q ∝ 1/η), causing sluggish microvascular flow and thrombosis.',
       presetId: 'polycythemia'
     },
@@ -65,11 +65,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'Blood leaves the ascending aorta (cross-sectional area ~4.5 cm²) at a mean velocity of ~35 cm/s and enters the systemic capillary bed, where velocity slows to ~0.03 cm/s. According to the Continuity Equation (Q = A₁v₁ = A₂v₂), what accounts for this >1,000-fold reduction in blood flow velocity in the capillaries?',
       options: [
         'Total cardiac output drops by 99% before reaching the capillaries',
-        'The combined total cross-sectional area of all systemic capillaries in parallel is ~1,000 times larger than that of the aorta',
         'Blood viscosity increases 1,000-fold inside individual capillaries',
+        'The combined total cross-sectional area of all systemic capillaries in parallel is ~1,000 times larger than that of the aorta',
         'Capillaries have thicker muscular walls than the aorta'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'By conservation of mass (Continuity Equation: Q = A_aorta × v_aorta = A_total_capillaries × v_capillaries), total flow Q is the same (~5 L/min) through both segments. Because billions of capillaries are arranged in parallel, their combined total cross-sectional area (~4,500 cm²) is ~1,000× greater than the aorta (~4.5 cm²), slowing velocity so red blood cells have sufficient transit time (1–2 s) for O₂ and nutrient diffusion.',
       presetId: 'normal'
     },
@@ -77,12 +77,12 @@ export const CLINICAL_QUIZZES = {
       id: 'bern_q3',
       stem: 'As blood flows from a normal segment of the abdominal aorta into a wide fusiform aneurysmal sac (where cross-sectional area A₂ > A₁), how do the blood flow velocity (v₂) and the lateral static fluid pressure against the aneurysm wall (P₂) change inside the sac (neglecting viscous friction)?',
       options: [
-        'Velocity increases; Lateral pressure decreases',
         'Velocity decreases; Lateral pressure increases',
+        'Velocity increases; Lateral pressure decreases',
         'Velocity increases; Lateral pressure increases',
         'Both velocity and lateral pressure remain unchanged'
       ],
-      correctIndex: 1,
+      correctIndex: 0,
       explanation: 'By the Continuity Equation (A₁v₁ = A₂v₂), as the lumen widens into the aneurysm (A₂ ↑), blood velocity slows down (v₂ ↓). By Bernoulli’s Principle (P + ½ρv² = constant), the decrease in kinetic energy (½ρv₂² ↓) converts into an increase in lateral static pressure (P₂ ↑), pushing outward on the already weakened aneurysmal wall.',
       presetId: 'aneurysm'
     }
@@ -94,11 +94,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'A 24-year-old woman presents with fatigue, pallor, and heavy menstrual bleeding. Her hemoglobin is 6.2 g/dL (Hematocrit 19%). Cardiac auscultation reveals a grade 2/6 midsystolic murmur over the pulmonic and aortic areas, even though an echocardiogram shows structurally normal heart valves. Which pair of changes in the Reynolds Number equation (Re = ρ·v·D / η) explains her murmur?',
       options: [
         'Increased viscosity (η ↑) and decreased blood velocity (v ↓)',
-        'Decreased blood viscosity (η ↓) and compensatory increased blood velocity (v ↑)',
         'Decreased vessel diameter (D ↓) and increased blood density (ρ ↑)',
+        'Decreased blood viscosity (η ↓) and compensatory increased blood velocity (v ↑)',
         'Transition from turbulent flow to silent laminar flow'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'Severe anemia causes a classic functional ("innocent") systolic flow murmur via two synergistic effects on Re = (ρ·v·D)/η: (1) Fewer red blood cells reduce blood viscosity η (denominator ↓), and (2) tissue hypoxia triggers sympathetic activation and high cardiac output, increasing ejection velocity v (numerator ↑). Both push Re > 2,500–3,000, creating audible turbulence across normal valves!',
       presetId: 'anemia_murmur'
     },
@@ -107,11 +107,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'When taking a patient’s blood pressure with a sphygmomanometer cuff and stethoscope over the brachial artery, the examiner inflates the cuff to 160 mmHg (silent) and slowly deflates it. Tapping sounds (Korotkoff sounds) are heard between 125 mmHg and 80 mmHg, and disappear below 80 mmHg. What is the physical basis of Korotkoff sounds?',
       options: [
         'Ideal parabolic laminar flow occurring when the artery is completely open',
-        'Intermittent high-velocity turbulent blood jets (Re > 2000) spurting through the partially compressed artery during systole',
+        'Cavitation of nitrogen gas bubbles in the plasma',
         'Resonance of the venous valves closing in the basilic vein',
-        'Cavitation of nitrogen gas bubbles in the plasma'
+        'Intermittent high-velocity turbulent blood jets (Re > 2000) spurting through the partially compressed artery during systole'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'When cuff pressure is between Systolic (125 mmHg) and Diastolic (80 mmHg) pressure, the brachial artery opens briefly during each systolic peak. Blood spurts through the narrowed, partially compressed lumen at high velocity, exceeding the critical Reynolds number and creating turbulent vortices that vibrate the arterial wall (Korotkoff sounds). Below DBP, the artery stays fully open and returns to silent laminar flow.',
       presetId: 'carotid_bruit'
     }
@@ -123,11 +123,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'A 69-year-old male smoker undergoes abdominal ultrasound screening, which identifies an infrarenal Abdominal Aortic Aneurysm (AAA). Vascular surgery guidelines recommend elective repair once the diameter reaches ≥5.5 cm because the risk of spontaneous rupture rises exponentially above this size. According to the Law of Laplace for a cylinder (σ = P·r / h), why does aneurysmal dilation create a self-accelerating cycle toward rupture?',
       options: [
         'As radius (r) increases, wall tension drops to zero',
-        'As radius (r) increases and the wall stretches thinner (h decreases), circumferential wall stress (σ) increases dramatically even if blood pressure (P) stays normal',
         'Blood pressure (P) inside an aneurysm drops to zero according to Laplace',
+        'As radius (r) increases and the wall stretches thinner (h decreases), circumferential wall stress (σ) increases dramatically even if blood pressure (P) stays normal',
         'Larger vessels always have thicker muscular walls that prevent rupture'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'By the Law of Laplace (σ = P·r / h), dilation increases the internal radius r (numerator ↑) while stretching and thinning the degraded medial wall h (denominator ↓). Consequently, wall stress σ rises steeply even at unchanged blood pressure, causing further stretching and eventual rupture.',
       presetId: 'aaa_rupture'
     },
@@ -165,11 +165,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'A healthy 25-year-old medical student moves from lying flat (supine) on an examination table to standing upright quietly at attention. If mean arterial pressure at the level of the heart (right atrium) is 95 mmHg and central venous pressure is 5 mmHg, what happens to the intravascular hydrostatic pressure in the dorsalis pedis artery and saphenous vein at the ankle (~115 cm below the heart) immediately upon standing still?',
       options: [
         'Arterial pressure increases by ~90 mmHg, while venous pressure remains at 5 mmHg',
-        'Both arterial and venous pressures at the ankle increase by ~85–90 mmHg (ρgh) due to the gravitational blood column',
+        'Venous pressure increases by 90 mmHg, while arterial pressure remains unchanged',
         'Both arterial and venous pressures at the ankle decrease by ~90 mmHg',
-        'Venous pressure increases by 90 mmHg, while arterial pressure remains unchanged'
+        'Both arterial and venous pressures at the ankle increase by ~85–90 mmHg (ρgh) due to the gravitational blood column'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'By hydrostatics (P = P_heart + ρgh), a vertical blood column of 115 cm adds ~89 mmHg (0.77 mmHg/cm × 115 cm) equally to BOTH the arterial side (95 → ~184 mmHg) and the unbroken venous side (5 → ~94 mmHg). Because veins are ~24× more compliant than arteries, this high venous hydrostatic pressure distends leg veins and pools ~500 mL of blood unless the skeletal muscle pump and venous valves break up the column.',
       presetId: 'varicose_pooling'
     },
@@ -177,12 +177,12 @@ export const CLINICAL_QUIZZES = {
       id: 'pasc_q2',
       stem: 'A patient presents to the emergency department after stab trauma to the chest with Beck’s triad (hypotension, jugular venous distension, muffled heart sounds). Rapid accumulation of 250 mL of blood inside the non-compliant fibrous pericardial sac compresses the heart (Cardiac Tamponade). Right heart catheterization shows equalization of diastolic pressures across all chambers (RA ≈ RV diastolic ≈ PA diastolic ≈ PCWP ≈ 20 mmHg). Which physical law directly governs this uniform transmission of pressure throughout the enclosed pericardial fluid space?',
       options: [
-        'Hagen-Poiseuille Law',
         'Pascal’s Principle',
+        'Hagen-Poiseuille Law',
         'Fåhræus-Lindqvist Effect',
         'Starling’s Law of Capillary Oncotic Pressure'
       ],
-      correctIndex: 1,
+      correctIndex: 0,
       explanation: 'Pascal’s Principle states that a pressure change applied to an enclosed, incompressible fluid is transmitted undiminished to every portion of the fluid and the walls of its container. Because the pericardial space is a closed sac surrounding the cardiac chambers, elevated intrapericardial fluid pressure compresses all chambers equally during diastole.',
       presetId: 'pascal_cuff'
     }
@@ -207,11 +207,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'If the elastic ascending aorta were replaced by a completely rigid, non-compliant metal pipe (Compliance C → 0), what would happen to systemic blood flow during ventricular diastole when the aortic valve is closed?',
       options: [
         'Diastolic blood flow would increase twofold',
-        'Diastolic blood flow would drop to zero (flow would occur only during systole), severely compromising left ventricular coronary perfusion',
         'Pulse pressure would become zero (non-pulsatile continuous flow)',
+        'Diastolic blood flow would drop to zero (flow would occur only during systole), severely compromising left ventricular coronary perfusion',
         'Systolic peak pressure would decrease significantly'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'The Windkessel ("elastic reservoir") effect stores ~50–60% of the stroke volume in the distended elastic walls of the aorta during systole and recoils during diastole to propel blood continuously through peripheral capillaries and the coronary arteries. In a rigid pipe (C → 0), pressure spikes violently during systole and drops to zero immediately in diastole, halting diastolic runoff.',
       presetId: 'aging_ish'
     }
@@ -278,11 +278,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'As blood flows from a 500-μm muscular artery into a 15-μm arteriole and 8-μm capillary, how does the apparent viscosity (η) of blood change—known as the Fåhræus-Lindqvist effect—and why?',
       options: [
         'Apparent viscosity increases 10-fold because red blood cells clump together',
-        'Apparent viscosity decreases because red blood cells stream single-file along the fast central axis, leaving a cell-free plasma lubrication layer along the endothelial wall',
+        'Apparent viscosity drops to zero because plasma evaporates in capillaries',
         'Apparent viscosity remains strictly constant because blood is an ideal Newtonian fluid',
-        'Apparent viscosity drops to zero because plasma evaporates in capillaries'
+        'Apparent viscosity decreases because red blood cells stream single-file along the fast central axis, leaving a cell-free plasma lubrication layer along the endothelial wall'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'The Fåhræus-Lindqvist effect describes the counterintuitive drop in apparent blood viscosity in microvessels (<300 μm down to ~7 μm). Axial migration of deformable red blood cells creates a cell-free plasma sleeve near the vessel wall that lubricates flow and dramatically reduces microvascular resistance.',
       presetId: 'normal'
     }
@@ -307,11 +307,11 @@ export const CLINICAL_QUIZZES = {
       stem: 'After red blood cells slowly traverse the systemic capillary network (~0.02–0.03 cm/s) and enter the venules, veins, and finally the vena cava returning to the right atrium, what happens to their linear flow velocity (v) and why?',
       options: [
         'Velocity continues to decrease all the way to 0 cm/s in the vena cava',
-        'Velocity increases again (~5–15 cm/s in the vena cava) because total cross-sectional area decreases sharply from ~4,500 cm² in capillaries back down to ~18 cm² in the vena cava',
+        'Velocity exceeds aortic velocity because venous pressure is higher than arterial pressure',
         'Velocity remains constant at 0.03 cm/s throughout the venous system',
-        'Velocity exceeds aortic velocity because venous pressure is higher than arterial pressure'
+        'Velocity increases again (~5–15 cm/s in the vena cava) because total cross-sectional area decreases sharply from ~4,500 cm² in capillaries back down to ~18 cm² in the vena cava'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'By the Continuity Equation (v = Q / A_total), total blood flow Q (~5.2 L/min) is identical in the aorta, capillaries, and vena cava. Because the combined cross-sectional area narrows from ~4,500 cm² (capillaries) down to ~18 cm² (vena cava), blood velocity accelerates dramatically back up on the venous return side!',
       presetId: 'normal'
     }

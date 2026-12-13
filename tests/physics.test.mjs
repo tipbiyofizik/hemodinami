@@ -150,7 +150,10 @@ test('Curriculum Integrity: 100% TR & EN parity across all 9 modules, 41 presets
       assert.ok(tr.presets.some((p) => p.id === qTr[j].presetId), `Missing preset link ${qTr[j].presetId} in ${tr.id}`);
     }
   }
-  console.log(`    → Verified 9 modules, ${presetCount} clinical presets, and ${quizCount} TUS/USMLE vignettes in both TR & EN.`);
+  const dist = [0, 0, 0, 0];
+  Object.values(CLINICAL_QUIZZES_TR).forEach((qs) => qs.forEach((q) => { dist[q.correctIndex]++; }));
+  assert.ok(dist.every((c) => c >= 5 && c <= 6), `Quiz answers must be evenly distributed across A/B/C/D, got ${dist.join(',')}`);
+  console.log(`    → Verified 9 modules, ${presetCount} clinical presets, and ${quizCount} TUS/USMLE vignettes in both TR & EN (A:${dist[0]} B:${dist[1]} C:${dist[2]} D:${dist[3]}).`);
 });
 
 console.log(`\nALL ${passed} TEST SUITES PASSED CLEANLY!`);

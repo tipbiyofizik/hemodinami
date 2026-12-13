@@ -1001,12 +1001,12 @@ export const CLINICAL_QUIZZES_TR = {
       id: 'pois_q2',
       stem: '58 yaşında erkek hastaya JAK2 V617F pozitifliği ile Polisitemia Vera tanısı konuluyor (Hematokrit %66). Poiseuille Yasasına göre bu hematolojik bozukluk sistemik hemodinamiyi doğrudan nasıl etkiler?',
       options: [
-        'Kan viskozitesini azaltır ve venöz dönüşü artırır',
         'Kan viskozitesini (η) artırarak Toplam Periferik Direnci yükseltir ve doku kan akımını azaltır',
+        'Kan viskozitesini azaltır ve venöz dönüşü artırır',
         'Damar uzunluğunu kısaltarak direnci düşürür',
         'Parabolik laminer akımı hiperdinamik türbülan jetlere dönüştürür'
       ],
-      correctIndex: 1,
+      correctIndex: 0,
       explanation: 'Hematokrit tam kan viskozitesinin (η) ana belirleyicisidir. Hct %66’da viskozite belirgin artar; bu da direnci yükseltip (R ∝ η) kan akımını azaltarak tromboza yol açar.',
       presetId: 'polycythemia'
     },
@@ -1033,11 +1033,11 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Kan çıkan aorttan (~35 cm/sn) sistemik kapillerlere geçtiğinde hızı ~0.03 cm/sn’ye düşer. Süreklilik Denklemine (Q = A₁v₁ = A₂v₂) göre bu >1.000 katlık hız düşüşünün nedeni nedir?',
       options: [
         'Kalp debisinin kapillerlere gelmeden %99 azalması',
-        'Paralel dizili tüm kapillerlerin toplam kesit alanının aort kesit alanından ~1.000 kat büyük olması',
         'Kapillerlerde kan viskozitesinin 1.000 kat artması',
+        'Paralel dizili tüm kapillerlerin toplam kesit alanının aort kesit alanından ~1.000 kat büyük olması',
         'Kapillerlerin aorttan kalın düz kaslı olması'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'Toplam debi Q sabittir. Paralel kapillerlerin toplam kesit alanı (~4.500 cm²) aorttan (~4.5 cm²) ~1.000 kat büyük olduğundan v = Q/A hızı ~1.000 kat düşer.',
       presetId: 'normal'
     },
@@ -1045,12 +1045,12 @@ export const CLINICAL_QUIZZES_TR = {
       id: 'bern_q3',
       stem: 'Kan normal aorttan geniş bir fuziform anevrizma kesesine (A₂ > A₁) girerken kese içindeki hız (v₂) ve yanal statik basınç (P₂) nasıl değişir?',
       options: [
-        'Hız artar; Yanal basınç azalır',
         'Hız azalır; Yanal basınç artar',
+        'Hız artar; Yanal basınç azalır',
         'Hız artar; Yanal basınç artar',
         'Her ikisi de değişmez'
       ],
-      correctIndex: 1,
+      correctIndex: 0,
       explanation: 'Süreklilik gereği genişleyen kesitte hız düşer (v₂ ↓); Bernoulli prensibince azalan kinetik enerji yanal statik basınç artışına (P₂ ↑) dönüşür.',
       presetId: 'aneurysm'
     }
@@ -1061,11 +1061,11 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Hemoglobini 6.2 g/dL (Hct %19) olan 24 yaşında kadında kapaklar tamamen normal olmasına rağmen 2/6 sistolik ejeksiyon üfürümü duyuluyor. Reynolds denklemindeki (Re = ρ·v·D / η) hangi iki değişim bu üfürümü açıklar?',
       options: [
         'Artmış viskozite (η ↑) ve azalmış hız (v ↓)',
-        'Azalmış kan viskozitesi (η ↓) ve kompansatuvar artmış akım hızı (v ↑)',
         'Azalmış damar çapı (D ↓) ve artmış yoğunluk (ρ ↑)',
+        'Azalmış kan viskozitesi (η ↓) ve kompansatuvar artmış akım hızı (v ↑)',
         'Türbülan akımdan laminer akıma geçiş'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'Anemide düşük hematokrit viskoziteyi η düşürür (payda ↓) ve doku hipoksisi kalp debisini/hızı v artırır (pay ↑). İkisi birlikte Re > 2.500–3.000 yaparak fonksiyonel üfürüm oluşturur.',
       presetId: 'anemia_murmur'
     },
@@ -1074,11 +1074,11 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Tansiyon ölçümünde manşon indirilirken 125 mmHg ile 80 mmHg arasında duyulan Korotkoff seslerinin fiziksel mekanizması nedir?',
       options: [
         'Arter tam açıkken oluşan ideal laminer akım',
-        'Kısmen sıkışmış arterden her sistolde fışkıran yüksek hızlı türbülan kan jetleri (Re > 2000)',
+        'Plazmada gaz kabarcığı kavitasyonu',
         'Venöz kapakçıkların kapanma sesi',
-        'Plazmada gaz kabarcığı kavitasyonu'
+        'Kısmen sıkışmış arterden her sistolde fışkıran yüksek hızlı türbülan kan jetleri (Re > 2000)'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'Manşon basıncı DKB ile SKB arasındayken arter yalnızca sistol zirvesinde dar bir yarık halinde açılır; fışkıran yüksek hızlı türbülan jet arter duvarını titreştirerek Korotkoff seslerini üretir.',
       presetId: 'carotid_bruit'
     }
@@ -1089,11 +1089,11 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Abdominal Aort Anevrizması (AAA) çapı ≥5.5 cm olduğunda spontan rüptür riskinin üstel artmasını silindir için Laplace Yasası (σ = P·r / h) nasıl açıklar?',
       options: [
         'Yarıçap arttıkça duvar gerilimi sıfıra düşer',
-        'Yarıçap (r) büyüdükçe ve duvar gerilerek inceldikçe (h ↓), kan basıncı normal kalsa bile duvar stresi (σ) dramatik biçimde artar',
         'Anevrizma içinde kan basıncı sıfırlanır',
+        'Yarıçap (r) büyüdükçe ve duvar gerilerek inceldikçe (h ↓), kan basıncı normal kalsa bile duvar stresi (σ) dramatik biçimde artar',
         'Genişleyen damar duvarı kalınlaşarak rüptürü önler'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'Dilatasyon hem yarıçapı r büyütür (pay ↑) hem duvarı h inceltir (payda ↓); sonuçta σ = P·r / h iki yönlü katlanarak rüptüre götürür.',
       presetId: 'aaa_rupture'
     },
@@ -1130,19 +1130,19 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Supin yatıştan hareketsiz dik ayakta duruşa geçildiğinde kalp seviyesinin ~115 cm altındaki ayak bileği arteri ve safen veni içindeki hidrostatik basınç nasıl değişir?',
       options: [
         'Yalnızca arter basıncı ~90 mmHg artar, ven basıncı 5 mmHg kalır',
-        'Yerçekimsel kan sütunu (ρgh) nedeniyle hem arter hem ven basıncı ~85–90 mmHg artar',
+        'Yalnızca ven basıncı artar',
         'Her ikisi de ~90 mmHg azalır',
-        'Yalnızca ven basıncı artar'
+        'Yerçekimsel kan sütunu (ρgh) nedeniyle hem arter hem ven basıncı ~85–90 mmHg artar'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'P = P_kalp + ρgh gereği 115 cm’lik sütun hem artere hem kesintisiz vene ~89 mmHg ekler. Venlerin yüksek kompliyansı nedeniyle ~500 mL kan bacaklarda göllenir.',
       presetId: 'varicose_pooling'
     },
     {
       id: 'pasc_q2',
       stem: 'Kardiyak tamponadda kapalı perikard boşluğunda biriken kanın tüm kalp odacıklarının diyastolik basınçlarını eşitlemesini (SA ≈ SV ≈ PA ≈ PKUB) doğrudan açıklayan fizik yasası hangisidir?',
-      options: ['Hagen-Poiseuille Yasası', 'Pascal Prensibi', 'Fåhræus-Lindqvist Etkisi', 'Starling Onkotik Yasası'],
-      correctIndex: 1,
+      options: ['Pascal Prensibi', 'Hagen-Poiseuille Yasası', 'Fåhræus-Lindqvist Etkisi', 'Starling Onkotik Yasası'],
+      correctIndex: 0,
       explanation: 'Pascal Prensibi kapalı, sıkıştırılamaz bir sıvıdaki basınç artışının kabın her noktasına ve tüm odacıklara eşit iletildiğini ifade eder.',
       presetId: 'pascal_cuff'
     }
@@ -1166,11 +1166,11 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Esnek çıkan aort tamamen sert metal bir boruyla değiştirilseydi (C → 0), ventrikül diyastolü sırasında sistemik kan akımına ne olurdu?',
       options: [
         'Diyastolik akım iki katına çıkardı',
-        'Diyastolik kan akımı sıfıra düşer ve sol koroner perfüzyon ağır bozulurdu',
         'Nabız basıncı sıfırlanırdı',
+        'Diyastolik kan akımı sıfıra düşer ve sol koroner perfüzyon ağır bozulurdu',
         'Sistolik pik basınç azalırdı'
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation: 'Windkessel elastik rezervuarı olmadan diyastolde damar duvarı geri yaylanamaz; diyastolik akım ve diyastolde dolan sol koroner perfüzyonu durur.',
       presetId: 'aging_ish'
     }
@@ -1230,11 +1230,11 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Kan 500 μm arterden 10 μm kapillere geçerken görünür viskozitenin azalması (Fåhræus-Lindqvist etkisi) nasıl gerçekleşir?',
       options: [
         'Eritrosit kümelenmesi viskoziteyi artırır',
-        'Eritrositler merkez eksene göç edip duvar kenarında hücresiz kayganlaştırıcı plazma kılıfı bırakır',
+        'Kapillerlerde plazma buharlaşır',
         'Kan ideal Newtonyen sıvıdır, viskozite değişmez',
-        'Kapillerlerde plazma buharlaşır'
+        'Eritrositler merkez eksene göç edip duvar kenarında hücresiz kayganlaştırıcı plazma kılıfı bırakır'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'Eksenel göç duvar kenarında hücresiz plazma katmanı oluşturarak sürtünmeyi ve görünür viskoziteyi belirgin azaltır.',
       presetId: 'normal'
     }
@@ -1258,11 +1258,11 @@ export const CLINICAL_QUIZZES_TR = {
       stem: 'Eritrositler kapiller ağdan çok yavaş (~0.02–0.03 cm/sn) geçtikten sonra venüllere, venlere ve sağ atriyuma dönen vena kavaya ulaştığında doğrusal akım hızı (v) nasıl değişir?',
       options: [
         'Vena kavada sıfıra kadar yavaşlamaya devam eder',
-        'Tekrar hızlanır (~5–15 cm/sn); çünkü toplam kesit alanı kapillerlerdeki ~4.500 cm²’den vena kavada ~18 cm²’ye daralır',
+        'Venöz basınç arterden yüksek olduğu için aort hızını aşar',
         'Tüm venöz sistem boyunca 0.03 cm/sn sabit kalır',
-        'Venöz basınç arterden yüksek olduğu için aort hızını aşar'
+        'Tekrar hızlanır (~5–15 cm/sn); çünkü toplam kesit alanı kapillerlerdeki ~4.500 cm²’den vena kavada ~18 cm²’ye daralır'
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: 'Süreklilik Denklemi (v = KD / A_toplam) gereği tüm kesitlerden aynı toplam debi (~5.2 L/dk) geçer. Toplam kesit alanı kapillerlerden vena kavaya 250 kat daraldığı için kan akım hızı venöz dönüşte belirgin şekilde tekrar hızlanır!',
       presetId: 'normal'
     }
