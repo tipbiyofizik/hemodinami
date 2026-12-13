@@ -1,0 +1,4 @@
+# Local backup submissions & python cache
+submitted_reports/
+__pycache__/
+*.pyc

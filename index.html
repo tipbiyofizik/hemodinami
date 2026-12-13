@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HemodynIQ — Kardiyovasküler Akışkanlar Dinamiği (Tıp Dönem 2)</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ef4444'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M32 50s-16-10.2-16-22a9.5 9.5 0 0 1 16-6.9A9.5 9.5 0 0 1 48 28c0 11.8-16 22-16 22z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <!-- Minimal Top Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">♥</div>
+        <div class="brand-titles">
+          <h1>
+            HemodynIQ
+            <span class="med-year-pill" id="medYearPill">Dönem 2 Fizyoloji &amp; Biyofizik</span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="studentProfileBtn" class="action-btn student-pill-btn" title="Öğrenci Bilgilerini Düzenle">
+          <span id="studentPillText">👤 Öğrenci Girişi</span>
+          <span class="progress-mini-badge" id="headerProgressBadge">%0</span>
+        </button>
+
+        <button type="button" id="openReportBtn" class="action-btn report-cta-btn" title="Pratik İlerleme Raporunu Görüntüle ve Eğitmene Gönder">
+          📊 Pratik Raporu
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="action-btn" title="Aydınlık / Projektör Teması">
+          ☀️ Aydınlık
+        </button>
+
+        <button type="button" id="formulaDrawerBtn" class="action-btn" title="Tüm 9 Yasanın Formül Özeti">
+          📐 Formül Özeti
+        </button>
+
+        <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Dil Seçimi">
+          <button type="button" id="btnLangTr" class="lang-btn active" data-lang="tr">TR</button>
+          <button type="button" id="btnLangEn" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+      <aside class="sidebar-nav" aria-label="Modüller">
+        <div class="sidebar-heading" id="sidebarHeading">9 Biyofizik Modülü</div>
+        <div class="sidebar-progress-box">
+          <div class="sidebar-progress-meta">
+            <span id="sidebarProgressLabel">Pratik İlerlemesi</span>
+            <strong id="sidebarProgressPct">%0</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        <nav class="nav-list" id="moduleNavList"></nav>
+      </aside>
+
+      <main class="workspace-main">
+        <!-- Module Title + Interactive Equation -->
+        <section class="module-top-bar">
+          <div class="module-title-block">
+            <h2 id="moduleTitle">Hagen-Poiseuille Yasası</h2>
+            <p id="moduleSubtitle"></p>
+          </div>
+          <div id="equationContainer" class="module-eq-wrap"></div>
+        </section>
+
+        <!-- 3 Clean View Tabs -->
+        <div class="view-tabs-bar" role="tablist">
+          <button type="button" class="view-tab active" data-tab="sim" id="tabBtnSim">🔬 Simülasyon</button>
+          <button type="button" class="view-tab" data-tab="notes" id="tabBtnNotes">📘 Klinik İpuçları</button>
+          <button type="button" class="view-tab" data-tab="quiz" id="tabBtnQuiz">📝 Vaka Soruları</button>
+        </div>
+
+        <!-- TAB 1: FOCUSED SIMULATION -->
+        <section id="viewSim" class="tab-view">
+          <div class="scenarios-bar">
+            <div class="presets-list" id="presetsContainer"></div>
+            <p class="clinical-note-line" id="clinicalNoteText"></p>
+          </div>
+
+          <div class="simulator-grid">
+            <div class="visual-stage-col">
+              <div class="panel-card visual-card">
+                <div class="panel-header">
+                  <h3 id="visualizerHeader">Canlı Simülasyon</h3>
+                  <div class="controls-toolbar">
+                    <button type="button" id="stethoscopeBtn" class="mini-toggle-btn hidden" title="Web Audio Stetoskop">
+                      🔊 Stetoskop
+                    </button>
+                    <button type="button" id="pauseToggleBtn" class="mini-toggle-btn" title="Boşluk (Space)">
+                      ⏸ Duraklat
+                    </button>
+                    <button type="button" id="toggleChartBtn" class="mini-toggle-btn">
+                      📈 Grafiği Göster
+                    </button>
+                  </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                  <canvas id="hemodynamicCanvas"></canvas>
+                </div>
+
+                <!-- Collapsible Dual-Axis Interactive Chart -->
+                <div id="chartCollapsible" class="chart-collapsible hidden">
+                  <div class="chart-caption" id="chartTitle"></div>
+                  <div class="chart-wrapper">
+                    <canvas id="scientificChartCanvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 Crisp Primary Metrics -->
+              <div class="kpi-grid" id="kpiGrid"></div>
+            </div>
+
+            <!-- Right Column: Clean Parameter Sliders -->
+            <div class="panel-card controls-panel">
+              <div class="panel-header">
+                <h3 id="parametersHeader">Parametreler</h3>
+                <div class="controls-toolbar">
+                  <button type="button" id="compareToggleBtn" class="mini-toggle-btn active" aria-pressed="true">
+                    ⚖️ Bazal Farkı
+                  </button>
+                  <button type="button" id="resetBaselineBtn" class="mini-toggle-btn" title="Kısayol: R">
+                    ↺ Sıfırla
+                  </button>
+                </div>
+              </div>
+
+              <div id="geometryToggleRow" class="geom-toggle-stack hidden"></div>
+              <div class="controls-grid" id="controlsContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CLINICAL PEARLS -->
+        <section id="viewNotes" class="tab-view hidden">
+          <div class="panel-card reading-card">
+            <h3 id="pearlsHeader">Yüksek Verimli Klinik &amp; Fizyolojik Noktalar</h3>
+            <ul class="pearls-list" id="pearlsList"></ul>
+          </div>
+        </section>
+
+        <!-- TAB 3: ONE-AT-A-TIME CLINICAL CASE QUIZ -->
+        <section id="viewQuiz" class="tab-view hidden">
+          <div class="panel-card reading-card">
+            <div class="quiz-top-bar">
+              <h3 id="quizzesHeader">Klinik Vaka Soruları</h3>
+              <div class="controls-toolbar">
+                <span class="score-pill" id="quizScoreBadge">Skor: 0 / 0</span>
+                <button type="button" id="resetQuizBtn" class="mini-toggle-btn">İlerlemeyi Sıfırla</button>
+              </div>
+            </div>
+            <div id="quizContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Formula Cheat Sheet Drawer -->
+    <div id="formulaDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h3 id="drawerTitle">9 Biyofizik Yasası Formül Özeti</h3>
+          <button type="button" id="closeDrawerBtn" class="mini-toggle-btn">✕ Kapat</button>
+        </div>
+        <div id="formulaReferenceContent"></div>
+      </div>
+    </div>
+
+    <!-- Student Practical Onboarding Modal -->
+    <div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+      <div class="modal-panel modal-compact">
+        <div class="modal-header">
+          <div>
+            <span class="med-year-pill" id="studentModalBadge">Öğrenci Pratiği Oturumu</span>
+            <h3 id="studentModalTitle">Pratiğe Başlamak İçin Bilgilerinizi Girin</h3>
+          </div>
+          <button type="button" id="closeStudentModalBtn" class="mini-toggle-btn">✕</button>
+        </div>
+        <p class="modal-desc" id="studentModalDesc">
+          Simülasyon boyunca gezdiğiniz modüller, denediğiniz senaryolar, aktif çalışma süreniz ve vaka soruları performansınız otomatik olarak kaydedilip pratik sonunda eğitmeninize raporlanacaktır.
+        </p>
+        <form id="studentOnboardingForm" class="modal-form">
+          <div class="form-field">
+            <label for="inputStudentName" id="lblStudentName">Ad Soyad *</label>
+            <input type="text" id="inputStudentName" required placeholder="Örn: Zeynep Yılmaz" autocomplete="name" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="inputStudentId" id="lblStudentId">Öğrenci Numarası *</label>
+              <input type="text" id="inputStudentId" required placeholder="Örn: 202401045" />
+            </div>
+            <div class="form-field">
+              <label for="inputStudentGroup" id="lblStudentGroup">Grup / Şube</label>
+              <input type="text" id="inputStudentGroup" placeholder="Örn: Grup A / Şube 2" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="inputStudentEmail" id="lblStudentEmail">Öğrenci E-posta (İsteğe Bağlı)</label>
+            <input type="email" id="inputStudentEmail" placeholder="ornek@ogrenci.uni.edu.tr" autocomplete="email" />
+          </div>
+          <div class="modal-footer-actions">
+            <button type="button" id="skipStudentModalBtn" class="mini-toggle-btn">Eğitmen / Önizleme Modu</button>
+            <button type="submit" id="saveStudentBtn" class="primary-btn">Pratiğe Başla →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Practical Progress Report & Email Submission Modal -->
+    <div id="reportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-panel modal-wide">
+        <div class="modal-header">
+          <div>
+            <span class="med-year-pill" id="reportCourseBadge">Kardiyovasküler Biyofizik Pratiği</span>
+            <h3 id="reportModalTitle">Öğrenci Pratik İlerleme Raporu</h3>
+          </div>
+          <div class="controls-toolbar">
+            <button type="button" id="editStudentFromReportBtn" class="mini-toggle-btn">✏️ Öğrenci Bilgisi</button>
+            <button type="button" id="closeReportModalBtn" class="mini-toggle-btn">✕ Kapat</button>
+          </div>
+        </div>
+
+        <div class="report-body">
+          <!-- Student Identity & Checksum Strip -->
+          <div class="report-identity-strip" id="reportIdentityStrip"></div>
+
+          <!-- 4 Report KPI Summary Cards -->
+          <div class="report-kpi-grid" id="reportKpiGrid"></div>
+
+          <!-- 9-Module Progress Table -->
+          <div class="report-section">
+            <h4 id="reportModulesHeading">9 Biyofizik Modülü İlerleme Dökümü</h4>
+            <div class="report-table-wrap">
+              <table class="report-table" id="reportModulesTable"></table>
+            </div>
+          </div>
+
+          <!-- Expandable 22-Case Quiz Breakdown -->
+          <details class="report-section report-details">
+            <summary id="reportQuizDetailsSummary">📝 Vaka Soruları Detayı (İlk Deneme vs. Son Cevap)</summary>
+            <div class="report-table-wrap" style="margin-top: 0.65rem;">
+              <table class="report-table" id="reportQuizTable"></table>
+            </div>
+          </details>
+
+          <!-- Student End-of-Lab Reflection Note -->
+          <div class="report-section">
+            <label for="reflectionTextarea" class="report-label" id="reportReflectionLabel">
+              Pratik Sonu Gözlem &amp; Değerlendirme Notu (İsteğe Bağlı)
+            </label>
+            <textarea
+              id="reflectionTextarea"
+              class="report-textarea"
+              rows="3"
+              placeholder="Simülasyonda en dikkat çekici bulduğunuz biyofiziksel ilişkiyi veya klinik çıkarımınızı kısaca yazabilirsiniz..."
+            ></textarea>
+          </div>
+
+          <!-- Direct Email Delivery Panel -->
+          <div class="report-send-card">
+            <div class="report-send-header">
+              <h4 id="reportSendHeading">✉️ Raporu Doğrudan Eğitmene Gönder</h4>
+              <span class="delivery-channel-pill" id="deliveryChannelBadge">Hazır</span>
+            </div>
+
+            <div class="report-send-row">
+              <div class="form-field" style="flex: 1;">
+                <label for="inputInstructorEmail" id="lblInstructorEmail">Eğitmen E-posta Adresi</label>
+                <input type="email" id="inputInstructorEmail" placeholder="egitmen@universite.edu.tr" />
+              </div>
+              <button type="button" id="sendReportEmailBtn" class="primary-btn send-email-btn">
+                ✉️ Raporu Eğitmene Gönder
+              </button>
+            </div>
+
+            <div id="reportSubmitStatus" class="submit-status-box hidden" role="status"></div>
+
+            <div class="report-secondary-actions">
+              <button type="button" id="printReportBtn" class="mini-toggle-btn">🖨️ PDF / Yazdır</button>
+              <button type="button" id="copyReportBtn" class="mini-toggle-btn">📋 Metni Kopyala</button>
+              <button type="button" id="downloadJsonBtn" class="mini-toggle-btn">💾 JSON İndir</button>
+              <button type="button" id="mailtoFallbackBtn" class="mini-toggle-btn">📧 Mail Uygulamasında Aç</button>
+              <button type="button" id="newSessionBtn" class="mini-toggle-btn danger-btn" style="margin-left: auto;">🔄 Yeni Öğrenci Oturumu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
